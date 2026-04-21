@@ -1,0 +1,132 @@
+.about-section {
+  padding: var(--s8) var(--s7);
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s8);
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glitch-frame {
+  position: relative;
+  width: 280px;
+  height: 360px;
+  background: linear-gradient(180deg, var(--pink), var(--purple), var(--cyan));
+  border-radius: var(--radius-lg);
+  will-change: transform, filter;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.glitch-frame::before {
+  content: "404";
+  font-family: 'Orbitron', monospace;
+  font-size: 120px;
+  font-weight: 900;
+  color: var(--bg-deep);
+  opacity: 0.3;
+}
+
+.glitch-frame::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  background: var(--bg-mid);
+  border-radius: calc(var(--radius-lg) - 4px);
+  z-index: 0;
+}
+
+.about-text {
+  padding: var(--s6) 0;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.about-text:not(.visible) {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.about-text h2 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: var(--s5);
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.about-text p {
+  font-size: 15px;
+  font-weight: 300;
+  color: rgba(250, 240, 230, 0.7);
+  margin-bottom: var(--s4);
+  line-height: 1.8;
+}
+
+.stat-row {
+  display: flex;
+  gap: var(--s6);
+  margin-top: var(--s6);
+}
+
+.stat {
+  text-align: left;
+}
+
+.stat-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 36px;
+  font-weight: 900;
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stat-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  color: rgba(250, 240, 230, 0.5);
+  text-transform: uppercase;
+}
+
+@media (max-width: 1024px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s6);
+  }
+  .about-visual {
+    order: -1;
+  }
+  .glitch-frame {
+    width: 200px;
+    height: 260px;
+  }
+  .glitch-frame::before {
+    font-size: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stat-row {
+    flex-wrap: wrap;
+    gap: var(--s5);
+  }
+}

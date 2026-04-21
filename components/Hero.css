@@ -1,0 +1,124 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: var(--s8) var(--s7);
+  position: relative;
+}
+
+.sun {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 180px;
+  height: 180px;
+  background: linear-gradient(180deg, var(--yellow) 0%, var(--pink) 100%);
+  border-radius: 50%;
+  will-change: transform, filter;
+}
+
+.sun::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: radial-gradient(circle, rgba(255, 230, 109, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.sun::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 8px,
+    rgba(13, 2, 33, 0.3) 8px,
+    rgba(13, 2, 33, 0.3) 12px
+  );
+}
+
+.hero-title {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(48px, 12vw, 160px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--s6);
+  background: linear-gradient(135deg, var(--white) 0%, var(--pink) 50%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  will-change: transform;
+  animation: titleGlitch 8s ease-in-out infinite;
+}
+
+@keyframes titleGlitch {
+  0%, 95%, 100% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
+  96% {
+    text-shadow: -3px 0 var(--cyan), 3px 0 var(--pink);
+    transform: translateX(-2px);
+  }
+  97% {
+    text-shadow: 3px 0 var(--cyan), -3px 0 var(--pink);
+    transform: translateX(2px);
+  }
+  98% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
+}
+
+.hero-subtitle {
+  font-size: clamp(14px, 2vw, 18px);
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  color: rgba(250, 240, 230, 0.7);
+  margin-bottom: var(--s7);
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3) var(--s5);
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  will-change: transform;
+  transition: all 250ms ease-out;
+}
+
+.hero-cta:hover {
+  background: var(--surface-hover);
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px rgba(0, 245, 212, 0.3);
+}
+
+.hero-cta span {
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: var(--s8) var(--s4);
+  }
+}

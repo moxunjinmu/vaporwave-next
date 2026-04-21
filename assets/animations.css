@@ -1,0 +1,185 @@
+/* ============================================
+   VAPORWAVE ANIMATION UTILITIES — 可复用动画
+   ============================================ */
+
+/* ─── 呼吸浮动 (Card Float) ───
+   用法：给卡片元素添加 .vw-float 类
+   配合 animation-delay 实现错开效果
+*/
+.vw-float {
+  animation: vw-float 6s ease-in-out infinite;
+  animation-play-state: paused;
+}
+
+.vw-float.is-visible {
+  animation-play-state: running;
+}
+
+/* 错开延迟工具类 */
+.vw-float-delay-1 { animation-delay: 0.5s; }
+.vw-float-delay-2 { animation-delay: 1s; }
+.vw-float-delay-3 { animation-delay: 1.5s; }
+.vw-float-delay-4 { animation-delay: 2s; }
+.vw-float-delay-5 { animation-delay: 2.5s; }
+
+@keyframes vw-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ─── 标题 Glitch ─── */
+.vw-glitch {
+  animation: vw-glitch 8s ease-in-out infinite;
+}
+
+@keyframes vw-glitch {
+  0%, 95%, 100% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
+  96% {
+    text-shadow: -3px 0 var(--vw-cyan), 3px 0 var(--vw-pink);
+    transform: translateX(-2px);
+  }
+  97% {
+    text-shadow: 3px 0 var(--vw-cyan), -3px 0 var(--vw-pink);
+    transform: translateX(2px);
+  }
+  98% {
+    text-shadow: none;
+    transform: translateX(0);
+  }
+}
+
+/* ─── 渐变位移 (Gradient Shift) ─── */
+.vw-gradient-shift {
+  background-size: 200% 100%;
+  animation: vw-gradient-shift 5s ease-in-out infinite;
+}
+
+@keyframes vw-gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ─── 脉冲发光 (Sun Pulse) ─── */
+.vw-pulse {
+  animation: vw-pulse 4s ease-in-out infinite;
+}
+
+@keyframes vw-pulse {
+  0%, 100% {
+    transform: translateX(-50%) scale(1);
+    filter: blur(2px);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.05);
+    filter: blur(3px);
+  }
+}
+
+/* ─── 渐入上浮 (Fade In Up) ───
+   用法：元素默认 opacity: 0, transform: translateY(30px)
+        滚动进入视口后添加 .vw-fade-in 类触发动画
+*/
+.vw-fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity var(--vw-duration-slower, 0.6s) ease-out,
+    transform var(--vw-duration-slower, 0.6s) ease-out;
+}
+
+.vw-fade-in.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Hover 效果 ─── */
+.vw-hover-lift {
+  transition:
+    transform 300ms var(--vw-ease-out-expo),
+    box-shadow 300ms ease-out,
+    border-color 300ms ease-out;
+}
+
+.vw-hover-lift:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: var(--vw-shadow-glow);
+  border-color: rgba(199, 125, 255, 0.3);
+}
+
+.vw-hover-scale:hover {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+/* ─── 玻璃态 (Glassmorphism) ─── */
+.vw-glass {
+  background: var(--vw-glass);
+  border: 1px solid var(--vw-glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: var(--vw-radius-lg);
+}
+
+/* ─── 边框渐变 (Gradient Border) ─── */
+.vw-gradient-border {
+  position: relative;
+  border-radius: var(--vw-radius-lg);
+  overflow: hidden;
+}
+
+.vw-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--vw-radius-lg);
+  background: linear-gradient(135deg, transparent 0%, var(--vw-purple) 50%, var(--vw-cyan) 100%);
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+  z-index: -1;
+}
+
+.vw-gradient-border:hover::before {
+  opacity: 0.5;
+}
+
+/* ─── 滚动进入动画 ───
+   用法：配合 IntersectionObserver
+   元素进入视口后添加 .vw-enter 类
+*/
+.vw-enter {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.vw-enter.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* ─── 性能优化 ─── */
+.vw-gpu {
+  will-change: transform, filter;
+}
+
+/* ─── 减少动画 (无障碍) ─── */
+@media (prefers-reduced-motion: reduce) {
+  .vw-float,
+  .vw-glitch,
+  .vw-gradient-shift,
+  .vw-pulse,
+  .vw-fade-in,
+  .vw-enter {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .vw-float,
+  .vw-fade-in,
+  .vw-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

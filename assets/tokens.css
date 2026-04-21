@@ -1,0 +1,62 @@
+/* ============================================
+   VAPORWAVE DESIGN TOKENS — 可复用设计变量
+   ============================================
+   用法：在项目中 import 此文件，即可获得全部设计变量
+   ============================================ */
+
+:root {
+  /* ─── Palette ─── */
+  --vw-bg-deep:    #0d0221;   /* 深色背景 */
+  --vw-bg-mid:     #1a0533;   /* 中间层背景 */
+  --vw-pink:       #ff6b9d;   /* 霓虹粉 */
+  --vw-cyan:       #00f5d4;   /* 霓虹青 */
+  --vw-purple:     #c77dff;   /* 霓虹紫 */
+  --vw-yellow:     #ffe66d;   /* 日落黄 */
+  --vw-white:       #faf0e6;   /* 暖白 */
+
+  /* ─── Surfaces ─── */
+  --vw-surface:         rgba(255, 107, 157, 0.08);
+  --vw-surface-hover:   rgba(255, 107, 157, 0.15);
+  --vw-glass:           rgba(255, 255, 255, 0.06);
+  --vw-glass-border:     rgba(255, 255, 255, 0.12);
+
+  /* ─── Gradients ─── */
+  --vw-gradient-pink-cyan:   linear-gradient(135deg, var(--vw-pink), var(--vw-cyan));
+  --vw-gradient-white-pink:  linear-gradient(135deg, var(--vw-white) 0%, var(--vw-pink) 50%, var(--vw-cyan) 100%);
+  --vw-gradient-white-purple: linear-gradient(90deg, var(--vw-white) 0%, var(--vw-purple) 100%);
+  --vw-gradient-pink-purple: linear-gradient(135deg, var(--vw-pink), var(--vw-purple));
+  --vw-gradient-sunset:      linear-gradient(180deg, var(--vw-yellow) 0%, var(--vw-pink) 100%);
+  --vw-gradient-cyan-blue:    linear-gradient(135deg, var(--vw-cyan), #00b4d8);
+
+  /* ─── Typography ─── */
+  --vw-font-display: 'Orbitron', monospace;  /* 标题字体 */
+  --vw-font-body:    'Zen Maru Gothic', 'Noto Sans JP', sans-serif;  /* 正文字体 */
+
+  /* ─── Spacing ─── */
+  --vw-s1:  4px;
+  --vw-s2:  8px;
+  --vw-s3:  16px;
+  --vw-s4:  24px;
+  --vw-s5:  32px;
+  --vw-s6:  48px;
+  --vw-s7:  64px;
+  --vw-s8:  96px;
+
+  /* ─── Border Radius ─── */
+  --vw-radius:    16px;
+  --vw-radius-lg: 24px;
+  --vw-radius-pill: 100px;
+
+  /* ─── Shadows ─── */
+  --vw-shadow:       0 24px 80px rgba(199, 125, 255, 0.25);
+  --vw-shadow-glow:  0 0 60px rgba(255, 107, 157, 0.4);
+  --vw-shadow-cyan:  0 0 30px rgba(0, 245, 212, 0.3);
+  --vw-shadow-pink:   0 10px 40px rgba(255, 107, 157, 0.4);
+
+  /* ─── Motion ─── */
+  --vw-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --vw-duration-fast:   150ms;
+  --vw-duration-normal: 250ms;
+  --vw-duration-slow:  400ms;
+  --vw-duration-slower: 600ms;
+}

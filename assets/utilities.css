@@ -1,0 +1,193 @@
+/* ============================================
+   VAPORWAVE UTILITY CLASSES — 可复用工具类
+   ============================================ */
+
+/* ─── Flexbox ─── */
+.vw-flex { display: flex; }
+.vw-flex-col { flex-direction: column; }
+.vw-flex-center { align-items: center; justify-content: center; }
+.vw-flex-between { justify-content: space-between; }
+.vw-flex-wrap { flex-wrap: wrap; }
+.vw-items-center { align-items: center; }
+.vw-items-start { align-items: flex-start; }
+.vw-justify-center { justify-content: center; }
+.vw-justify-between { justify-content: space-between; }
+.vw-gap-1 { gap: var(--vw-s1); }
+.vw-gap-2 { gap: var(--vw-s2); }
+.vw-gap-3 { gap: var(--vw-s3); }
+.vw-gap-4 { gap: var(--vw-s4); }
+.vw-gap-5 { gap: var(--vw-s5); }
+.vw-gap-6 { gap: var(--vw-s6); }
+.vw-gap-7 { gap: var(--vw-s7); }
+.vw-gap-8 { gap: var(--vw-s8); }
+
+/* ─── Grid ─── */
+.vw-grid { display: grid; }
+.vw-grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+.vw-grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+.vw-grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.vw-grid-auto-fit { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+
+/* ─── Text ─── */
+.vw-text-center { text-align: center; }
+.vw-text-left { text-align: left; }
+.vw-text-right { text-align: right; }
+.vw-text-uppercase { text-transform: uppercase; }
+.vw-text-gradient {
+  background: var(--vw-gradient-white-pink);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.vw-text-glow {
+  text-shadow: 0 0 10px currentColor;
+}
+.vw-font-display {
+  font-family: var(--vw-font-display);
+}
+.vw-font-body {
+  font-family: var(--vw-font-body);
+}
+
+/* ─── Typography Scale ─── */
+.vw-text-xs { font-size: 11px; }
+.vw-text-sm { font-size: 13px; }
+.vw-text-base { font-size: 15px; }
+.vw-text-lg { font-size: 18px; }
+.vw-text-xl { font-size: 24px; }
+.vw-text-2xl { font-size: 28px; }
+.vw-text-3xl { font-size: 36px; }
+.vw-text-4xl { font-size: 48px; }
+.vw-text-5xl { font-size: 56px; }
+.vw-text-6xl { font-size: 80px; }
+
+/* Responsive text */
+.vw-text-responsive {
+  font-size: clamp(48px, 12vw, 160px);
+}
+
+/* ─── Spacing ─── */
+.vw-p-1 { padding: var(--vw-s1); }
+.vw-p-2 { padding: var(--vw-s2); }
+.vw-p-3 { padding: var(--vw-s3); }
+.vw-p-4 { padding: var(--vw-s4); }
+.vw-p-5 { padding: var(--vw-s5); }
+.vw-p-6 { padding: var(--vw-s6); }
+.vw-p-7 { padding: var(--vw-s7); }
+.vw-p-8 { padding: var(--vw-s8); }
+
+.vw-px-4 { padding-left: var(--vw-s4); padding-right: var(--vw-s4); }
+.vw-px-7 { padding-left: var(--vw-s7); padding-right: var(--vw-s7); }
+.vw-py-4 { padding-top: var(--vw-s4); padding-bottom: var(--vw-s4); }
+.vw-py-8 { padding-top: var(--vw-s8); padding-bottom: var(--vw-s8); }
+
+.vw-m-auto { margin: auto; }
+.vw-mt-4 { margin-top: var(--vw-s4); }
+.vw-mt-5 { margin-top: var(--vw-s5); }
+.vw-mt-6 { margin-top: var(--vw-s6); }
+.vw-mt-7 { margin-top: var(--vw-s7); }
+.vw-mb-4 { margin-bottom: var(--vw-s4); }
+.vw-mb-5 { margin-bottom: var(--vw-s5); }
+.vw-mb-6 { margin-bottom: var(--vw-s6); }
+.vw-mb-7 { margin-bottom: var(--vw-s7); }
+
+/* ─── Layout ─── */
+.vw-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: var(--vw-s7);
+  padding-right: var(--vw-s7);
+}
+
+.vw-section {
+  padding: var(--vw-s8) var(--vw-s7);
+}
+
+/* ─── Position ─── */
+.vw-relative { position: relative; }
+.vw-absolute { position: absolute; }
+.vw-fixed { position: fixed; }
+.vw-inset-0 { inset: 0; }
+.vw-z-negative { z-index: -1; }
+.vw-z-100 { z-index: 100; }
+
+/* ─── Sizing ─── */
+.vw-w-full { width: 100%; }
+.vw-h-full { height: 100%; }
+.vw-min-h-screen { min-height: 100vh; }
+.vw-aspect-square { aspect-ratio: 1; }
+
+/* ─── Border ─── */
+.vw-rounded { border-radius: var(--vw-radius); }
+.vw-rounded-lg { border-radius: var(--vw-radius-lg); }
+.vw-rounded-full { border-radius: 9999px; }
+.vw-border { border: 1px solid var(--vw-glass-border); }
+
+/* ─── Background ─── */
+.vw-bg-deep { background: var(--vw-bg-deep); }
+.vw-bg-mid { background: var(--vw-bg-mid); }
+.vw-bg-glass { background: var(--vw-glass); }
+.vw-bg-surface { background: var(--vw-surface); }
+.vw-bg-transparent { background: transparent; }
+
+/* ─── Effects ─── */
+.vw-blur { backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.vw-blur-more { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.vw-glow-pink { box-shadow: var(--vw-shadow-pink); }
+.vw-glow-cyan { box-shadow: var(--vw-shadow-cyan); }
+.vw-glow { box-shadow: var(--vw-shadow-glow); }
+
+/* ─── Overflow ─── */
+.vw-overflow-hidden { overflow: hidden; }
+.vw-overflow-x-hidden { overflow-x: hidden; }
+
+/* ─── Cursor ─── */
+.vw-cursor-pointer { cursor: pointer; }
+
+/* ─── Visibility ─── */
+.vw-hidden { display: none; }
+.vw-visible { visibility: visible; }
+.vw-invisible { visibility: hidden; }
+.vw-opacity-0 { opacity: 0; }
+.vw-opacity-50 { opacity: 0.5; }
+.vw-opacity-100 { opacity: 1; }
+
+/* ─── Transition ─── */
+.vw-transition {
+  transition: all var(--vw-duration-normal) var(--vw-ease-out-expo);
+}
+
+.vw-transition-fast {
+  transition: all var(--vw-duration-fast) ease-out;
+}
+
+.vw-transition-slow {
+  transition: all var(--vw-duration-slow) ease-out;
+}
+
+/* ─── Pointer Events ─── */
+.vw-pointer-none { pointer-events: none; }
+
+/* ─── Select ─── */
+.vw-select-none { user-select: none; }
+.vw-select-all { user-select: all; }
+
+/* ─── Responsive Breakpoints ───
+   Mobile First Approach
+*/
+@media (max-width: 768px) {
+  .vw-container { padding-left: var(--vw-s4); padding-right: var(--vw-s4); }
+  .vw-section { padding: var(--vw-s7) var(--vw-s4); }
+  .vw-grid-auto-fit { grid-template-columns: 1fr; }
+  .vw-hidden-mobile { display: none; }
+}
+
+@media (max-width: 1024px) {
+  .vw-grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+  .vw-grid-cols-4 { grid-template-columns: repeat(2, 1fr); }
+  .vw-hidden-tablet { display: none; }
+}
+
+@media (min-width: 1025px) {
+  .vw-hidden-desktop { display: none; }
+}

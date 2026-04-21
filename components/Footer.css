@@ -1,0 +1,16 @@
+footer {
+  text-align: center;
+  padding: var(--s6) var(--s7);
+  border-top: 1px solid var(--glass-border);
+}
+
+footer p {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: rgba(250, 240, 230, 0.4);
+}
+
+footer span {
+  color: var(--pink);
+}
